@@ -1,6 +1,6 @@
 # Introduction
-Kartoza is one of the leading giants in the provision of GIS Services in Africa and the world. Most of our work is centred on spatial data and we thrive by outsourcing open source data from public institutions and private companies. We sometimes encounter challenges in sourcing this data on demand due to :
-   *  Public servers crashing and no immediate backups for data services when we need it.
+Kartoza is one of the leading giants in the provision of GIS Services in Africa and the world. Most of our work is centred on spatial data and we thrive by outsourcing open-source data from public institutions and private companies. We sometimes encounter challenges in sourcing this data on demand due to the following:
+   *  Public servers crashing and no immediate backups for data services when we need them.
    *  Internet connectivity issues from the service providers.
    *  Data quality is sometimes poor and does not meet our standards.
 The list above is not exhaustive but it's an indication of the challenges we encounter when outsourcing data.
@@ -9,10 +9,47 @@ The list above is not exhaustive but it's an indication of the challenges we enc
 we decided that we need to source the datasets we need most and store them locally so that they can be availed to our clients and the public in the future. We have always had a map gallery service where we showcase our artistic skills when designing maps. We have recently elevated this to a service that will be serving vector and raster data in accordance with the OGC standards.
 
 ## Software Stack
-### Database
-we utilize PostgreSQL and PostGIS to store our vector data. PostgreSQL has the ability to store large datasets and can be indexed allowed for fast access. Many web maps we build can interact directly with the spatial database and can render data in various formats eg Geojson.
+
+The software stack is deployed on rancher2 from https://rancher2.kartoza.com/p/c-qtls8:p-p55lb/workloads
+1. Database and related Services.
+![image](https://user-images.githubusercontent.com/2510900/235914294-fdee0963-08b4-4b82-a428-2b63b6a8502e.png)
+
+2. GIS Servers and related Servers.
+ ![image](https://user-images.githubusercontent.com/2510900/235914466-baf0a655-6d23-4cd3-9834-559efd4e6070.png)
+
+### Database and related Services
+This consists of the following services:
+
+1. PostgreSQL and PostGIS
+we utilize PostgreSQL and PostGIS to store our data (vector and raster). PostgreSQL has the ability to store large datasets and can be indexed allowing for fast access. Many web maps we build can interact directly with the spatial database and can render data in various formats eg Geojson. Access to the database is through the username and password which are supplied by the database administrator. It is recommended to access the database through the `postgres.conf` file.
+  
+
+  ```
+   [kartoza_gis]
+   host=hostname
+   port=port
+   user=username
+   password=password
+   dbname=dbname
+ ```
+  And when connecting in QGIS you will then connect with the following:
+
+![image](https://user-images.githubusercontent.com/2510900/235917217-f2fa49fa-bd4b-44b5-a797-c0bec96d9487.png)
+
+
+2. Metabase - This is used for business intelligence. It can be accessed from https://postgis.kartoza.com/auth/login?redirect=%2F
+   
+![image](https://user-images.githubusercontent.com/2510900/235918384-5c99b8f4-a233-4604-814d-0e5ed1d9a520.png)
+
+3. PgAdmin - A client accessible in the browser to interact with the database, This is useful to run SQL that needs to run for a long time or to debug SQL issues. As the client resides in the same environment with the database, SQL queries generally run faster as they is no latency. This is accessible from https://postgis.kartoza.com/pgadmin/login?next=%2Fpgadmin%2F
+
+4. Dashboard - This is an interactive pgwatch dashboard which can be used to analyse the database metric. Available from https://postgis.kartoza.com/dashboard
+
+5. PostgREST - Accessible from https://postgis.kartoza.com/pgrest. This provides an API to interact with the PostgreSQL database. Full documentation is available from https://postgrest.org/en/stable/
+
+
 ### GIS Servers
-In the open source GIS world, they are a lot of GIS servers and we decided on using two of the most popular services QGIS and Geoserver.
+In the open-source GIS world, they are a lot of GIS servers and we decided to use two of the most popular services QGIS and Geoserver.
 #### QGIS Server
 QGIS server capabilities and usage have grown exponentially over the past couple of years. QGIS server is easy to use and is tightly integrated with QGIS Desktop and publishing maps is seamless. One limitation of using QGIS Server is the lack of a caching mechanism for its services.
 
@@ -22,8 +59,6 @@ GeoServer provides OGC services and has also inbuilt caching which allows it to 
 ### Caching
 Because QGIS Server does not have an inbuilt caching mechanism we will use Mapproxy which is a popular caching software and it also allows us to generate XYZ tiles.
 
-## Deploying the stack
-The above-mentioned software stack has been deployed with the rancher. Rancher allows us to scale our services on demand and it is tightly integrated with docker.
 
 ## Data organisation
 

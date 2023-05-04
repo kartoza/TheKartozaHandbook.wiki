@@ -19,8 +19,19 @@ Currently `filebrowser` has the following folders:
 2. Upload the files into the folder `geoserver_user_data`.
 3. Navigate to the GeoServer instance https://maps2.kartoza.com/geoserver/web/?0
 4. Navigate to the store and select the appropriate type i.e. Geotiff.
-
-![image](https://user-images.githubusercontent.com/2510900/236010278-6c204c5a-fc04-4860-a682-20af8852d124.png)
+ ![image](https://user-images.githubusercontent.com/2510900/236010278-6c204c5a-fc04-4860-a682-20af8852d124.png)
 
 5. Publish the layer and it will be accessible depending on permissions.
+
+### Publishing QGIS Projects
+*TODO* Populate
+
+### Caching Layers with mapproxy
+
+*TODO* Populate
+
+### Publishing Map Gallery maps
+
+*TODO* Populate
+
 

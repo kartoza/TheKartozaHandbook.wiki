@@ -101,7 +101,45 @@ This section should be done by someone familiar with mapproxy configuration. Thi
 
 
 ### Publishing Map Gallery maps
+1. Get a list of pods that are available in the workspace by executing:
+ ```
+ kubectl get pods -n kartoza-maps
+ ```
+ This will show the running pods and their names
+ ![image](https://user-images.githubusercontent.com/2510900/236397057-9c1f33ec-f3d9-4012-b0e2-3a926d59be83.png)
+2. Execute into the nginx pod by running:
+ ```
+ kubectl exec -it -n kartoza-maps ngnix-7d874f8df9-vvxhw -- bash
+ ```
+3. Install your favourite text editor i.e. nano or Vim.
+4. Open the file `/web/index.html` and add an entry i.e 
+ ```
+ <div class="row equal">
+            <div class="col-sm-12 col-md-6">
+                <div class="thumbnail">
+                    <img src="/Folder/thumbnail.png" alt="Boosmansbos thumbnail">
 
-*TODO* Populate
+                    <div class="caption">
+                        <h3>Demo</h3>
+
+                        <p>This is an example.
+                        </p>
+
+                        <p>
+                            The digital elevation model was created by extracting
+                            nodes from the national 1:50 000 contour lines and then using the QGIS
+                            interpolation tool to create a DEM - which was subsequently converted to a
+                            hillshade model.
+                        </p>
+
+                        <p><a href="/Folder/" class="btn btn-default btn-small" role="button">View</a></p>
+                    </div>
+                </div>
+            </div>
+
+ ```
+5. Add the corresponding files to the folder i.e
+ 
+![image](https://user-images.githubusercontent.com/2510900/236412517-6b6a1fb3-5768-4dae-8555-3ae1333191df.png)
 
 
